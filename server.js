@@ -19,6 +19,9 @@ require("dotenv").config();
 // Create an Express application
 const app = express();
 
+// Serve static files from the 'public' directory
+app.use(express.static(path.join(__dirname, "public")));
+
 // MongoDB Connection
 const uri = process.env.MONGODB_URI; // Store in environment variables
 
@@ -57,5 +60,5 @@ app.get("/", (req, res) => {
 // Define the port number to run the server on
 const PORT = 5000;
 app.listen(PORT, () => {
-  console.log(`School API running on http://localhost:${PORT}`);
+  console.log(`School API running on port:${PORT}`);
 });
